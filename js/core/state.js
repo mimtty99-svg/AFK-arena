@@ -1,7 +1,7 @@
 // 게임 상태(세이브), 서버 슬롯, 자원/영웅/장비 관리
 import { RARITY, SERVERS, RESOURCES } from '../data/config.js';
 import { HERO_MAP } from '../data/heroes.js';
-import { dayKey, weekKey, uid } from './util.js';
+import { dayKey, weekKey, uid, store } from './util.js';
 
 const META_KEY = 'asteria_meta_v1';
 const saveKey = (server) => `asteria_save_v1_${server}`;
@@ -13,15 +13,15 @@ export function changed(what = 'all') { for (const fn of listeners) { try { fn(w
 
 // ───── 메타 (서버 목록/마지막 접속 서버) ─────
 export function getMeta() {
-  try { return JSON.parse(localStorage.getItem(META_KEY)) || { lastServer: 'S12', servers: {} }; }
+  try { return JSON.parse(store.getItem(META_KEY)) || { lastServer: 'S12', servers: {} }; }
   catch { return { lastServer: 'S12', servers: {} }; }
 }
-export function setMeta(m) { localStorage.setItem(META_KEY, JSON.stringify(m)); }
-export function hasSave(server) { return !!localStorage.getItem(saveKey(server)); }
+export function setMeta(m) { store.setItem(META_KEY, JSON.stringify(m)); }
+export function hasSave(server) { return !!store.getItem(saveKey(server)); }
 export function serverInfo(server) { return getMeta().servers[server] || null; }
 
 export function load(server) {
-  const raw = localStorage.getItem(saveKey(server));
+  const raw = store.getItem(saveKey(server));
   if (!raw) { S = null; return null; }
   try { S = migrate(JSON.parse(raw)); } catch (e) { console.error(e); S = null; }
   return S;
@@ -29,14 +29,14 @@ export function load(server) {
 export function save() {
   if (!S) return;
   S.lastSave = Date.now();
-  localStorage.setItem(saveKey(S.server), JSON.stringify(S));
+  store.setItem(saveKey(S.server), JSON.stringify(S));
   const m = getMeta();
   m.lastServer = S.server;
   m.servers[S.server] = { name: S.player.name, level: S.player.level, avatar: S.player.avatar, stage: S.campaign.cleared };
   setMeta(m);
 }
 export function deleteSave(server) {
-  localStorage.removeItem(saveKey(server));
+  store.removeItem(saveKey(server));
   const m = getMeta(); delete m.servers[server]; setMeta(m);
 }
 export function exportSave() { save(); return btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }

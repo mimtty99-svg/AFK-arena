@@ -5,7 +5,7 @@ import { VERSION, SERVERS, SERVER_STATUS, NICK_A, NICK_B, BIOMES } from '../data
 import { HEROES, BOSS_LIST } from '../data/heroes.js';
 import { TIPS, NOTICES, PROLOGUE, LOADING_STEPS, CREDITS } from '../data/text.js';
 import { getMeta, setMeta, hasSave, load, newGame, importSave } from '../core/state.js';
-import { pick } from '../core/util.js';
+import { pick, store } from '../core/util.js';
 
 const TITLE_ART_KEY = 'asteria_title_art';
 const NOTICE_HIDE_KEY = 'asteria_notice_hide';
@@ -16,13 +16,13 @@ export const TITLE_ARTS = [
   { key: 'loading2', name: '결전' },
   { key: 'loading1', name: '야영지의 밤' },
 ];
-export function titleArt() { return localStorage.getItem(TITLE_ART_KEY) || 'keyart'; }
-export function setTitleArt(k) { localStorage.setItem(TITLE_ART_KEY, k); }
+export function titleArt() { return store.getItem(TITLE_ART_KEY) || 'keyart'; }
+export function setTitleArt(k) { store.setItem(TITLE_ART_KEY, k); }
 export function loadSoundPrefs() {
-  try { const s = JSON.parse(localStorage.getItem(SOUND_KEY)) || {}; if (s.bgm != null) setVolume('bgm', s.bgm); if (s.sfx != null) setVolume('sfx', s.sfx); return { bgm: s.bgm ?? 0.45, sfx: s.sfx ?? 0.7 }; }
+  try { const s = JSON.parse(store.getItem(SOUND_KEY)) || {}; if (s.bgm != null) setVolume('bgm', s.bgm); if (s.sfx != null) setVolume('sfx', s.sfx); return { bgm: s.bgm ?? 0.45, sfx: s.sfx ?? 0.7 }; }
   catch { return { bgm: 0.45, sfx: 0.7 }; }
 }
-export function saveSoundPrefs(p) { localStorage.setItem(SOUND_KEY, JSON.stringify(p)); setVolume('bgm', p.bgm); setVolume('sfx', p.sfx); }
+export function saveSoundPrefs(p) { store.setItem(SOUND_KEY, JSON.stringify(p)); setVolume('bgm', p.bgm); setVolume('sfx', p.sfx); }
 
 const ICONS = ['gold', 'gem', 'exp', 'essence', 'scroll', 'escroll', 'heart', 'nebula', 'crystal', 'tstone', 'soulstone', 'arenacoin', 'labycoin', 'raidcoin', 'enhance', 'pexp', 'relic', 'spring',
   'el_blaze', 'el_gale', 'el_terra', 'el_tide', 'el_radiant', 'el_void', 'cl_warrior', 'cl_guardian', 'cl_assassin', 'cl_ranger', 'cl_mage', 'cl_support',
@@ -181,7 +181,7 @@ function starfield(canvas) {
 
 export function showNotices(force = false) {
   const today = new Date().toDateString();
-  if (!force && localStorage.getItem(NOTICE_HIDE_KEY) === today) return;
+  if (!force && store.getItem(NOTICE_HIDE_KEY) === today) return;
   let hideToday = false;
   const list = h('div.notice-tabs');
   NOTICES.forEach((n, i) => {
@@ -192,7 +192,7 @@ export function showNotices(force = false) {
   });
   const chk = h('label.row.small', { style: { justifyContent: 'center', marginTop: '10px', cursor: 'pointer' } },
     h('input', { type: 'checkbox', onChange: (e) => (hideToday = e.target.checked) }), '오늘 하루 보지 않기');
-  modal({ title: '공지사항', body: h('div', list, force ? null : chk), buttons: [{ text: '닫기' }], onClose: () => { if (hideToday) localStorage.setItem(NOTICE_HIDE_KEY, today); } });
+  modal({ title: '공지사항', body: h('div', list, force ? null : chk), buttons: [{ text: '닫기' }], onClose: () => { if (hideToday) store.setItem(NOTICE_HIDE_KEY, today); } });
 }
 
 function serverModal(onPick) {

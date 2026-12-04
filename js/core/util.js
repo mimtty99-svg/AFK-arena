@@ -63,3 +63,14 @@ export function secondsToMidnight() {
   return Math.floor((m - d) / 1000);
 }
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+// localStorage가 막힌 환경(샌드박스 iframe, 시크릿 모드 등)에서도 동작하도록 메모리 대체 저장소를 둔다
+const memStore = new Map();
+let ls = null;
+try { ls = globalThis.localStorage; ls.setItem('__asteria_t', '1'); ls.removeItem('__asteria_t'); } catch { ls = null; }
+export const storePersistent = !!ls;
+export const store = {
+  getItem(k) { if (memStore.has(k)) return memStore.get(k); try { return ls ? ls.getItem(k) : null; } catch { return null; } },
+  setItem(k, v) { v = String(v); memStore.set(k, v); try { ls && ls.setItem(k, v); } catch { /* 용량 초과 등: 메모리에만 유지 */ } },
+  removeItem(k) { memStore.delete(k); try { ls && ls.removeItem(k); } catch { /* 무시 */ } },
+};
