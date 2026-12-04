@@ -30,6 +30,7 @@ const ICONS = ['gold', 'gem', 'exp', 'essence', 'scroll', 'escroll', 'heart', 'n
   'nav_friends', 'nav_event', 'nav_codex', 'nav_fast', 'nav_formation', 'nav_achieve'];
 const BUILDINGS = ['altar', 'tower', 'arena', 'labyrinth', 'bounty', 'forge', 'market', 'raid', 'resonance', 'hall', 'shrine'];
 const STARTERS = ['barun', 'rina', 'rocky', 'moa', 'marin', 'astra'];
+const FX = ['arrow', 'buff', 'burst', 'circle', 'debuff', 'earth', 'fire', 'heal', 'hit', 'holy', 'lightning', 'orb', 'shield', 'slash', 'stun', 'void', 'water', 'wind'];
 
 function coreAssets() {
   return [
@@ -37,6 +38,7 @@ function coreAssets() {
     ...ICONS.map(i => 'icons/' + i), ...BUILDINGS.map(b => 'buildings/' + b),
     ...['arena', 'labyrinth', 'raid', 'summon', 'tower'].map(b => 'bg/' + b), ...BIOMES.map(b => b.bg),
     ...BOSS_LIST.map(b => b.img), ...STARTERS.map(s => 'heroes/' + s),
+    ...FX.map(f => 'fx/fx_' + f),
   ];
 }
 function lateAssets() { return HEROES.filter(x => !STARTERS.includes(x.id)).map(x => x.img); }

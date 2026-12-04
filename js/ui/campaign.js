@@ -73,8 +73,9 @@ function idleAnimation(field, n) {
   const ids = getFormation('campaign').filter(Boolean);
   const heroes = ids.length ? ids : Object.keys(S.heroes).slice(0, 5);
   const enemyDefs = campaignEnemies(n).map(u => u.def).filter(d => !d.isBoss).slice(0, 3);
-  const layoutH = [[34, 42], [20, 64], [38, 86], [12, 30], [14, 92]];
-  const layoutE = [[66, 48], [80, 76], [84, 40]];
+  // 좌우 메뉴 버튼과 겹치지 않도록 화면 가운데(약 22%~80%)에만 배치
+  const layoutH = [[44, 46], [42, 92], [29, 28], [27, 66], [31, 100]];
+  const layoutE = [[60, 52], [73, 88], [74, 30]];
   const hs = heroes.map((id, i) => {
     const [x, y] = layoutH[i % 5];
     const el = h('div.idle-unit', { style: { left: x + '%', top: y + '%', zIndex: y } }, img(HERO_MAP[id].img), h('div.shadow'));

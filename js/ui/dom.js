@@ -21,7 +21,7 @@ export function h(spec, attrs, ...kids) {
       const ev = k.slice(2).toLowerCase();
       if (ev === 'click') el.addEventListener('click', (e) => { if (!el.dataset.nosfx) sfx('click'); v(e); });
       else el.addEventListener(ev, v);
-    } else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    } else if (k === 'style' && typeof v === 'object') { for (const [sk, sv] of Object.entries(v)) { if (sk.startsWith('--')) el.style.setProperty(sk, sv); else el.style[sk] = sv; } }
     else if (k === 'class') el.className += ' ' + v;
     else if (k === 'html') el.innerHTML = v;
     else if (k === 'text') el.textContent = v;

@@ -370,7 +370,7 @@ function fightRaid() {
   openPrepare({ key: 'raid', title: '공허의 군주 토벌', enemies, bg: 'bg/raid', onFight: async (ids) => {
     const teamB = raidBoss();
     const maxHp = Math.round(teamB[0].stats.hp);
-    const r = await openBattle({ title: '공허의 문 — 토벌전', bg: 'bg/raid', mode: 'raid', timeLimit: 45, bgm: 'boss', teamA: playerTeam(ids), teamB,
+    const r = await openBattle({ title: '공허의 문 — 토벌전', bg: 'bg/raid', mode: 'raid', maxRounds: 5, bgm: 'boss', teamA: playerTeam(ids), teamB,
       onEnd: (res) => {
         const bossU = res.units.find(u => u.side === 1);
         const dmg = bossU ? bossU.dmgTaken : 0;

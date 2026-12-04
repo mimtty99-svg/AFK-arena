@@ -110,7 +110,7 @@ export const RELICS = [
   { id: 'r_hp1',   name: '이끼 낀 방패',   desc: '체력 +15%',              stat: { hp: 0.15 }, tier: 1 },
   { id: 'r_def1',  name: '단단한 껍질',   desc: '방어력 +18%',            stat: { def: 0.18 }, tier: 1 },
   { id: 'r_crit1', name: '매의 깃털',     desc: '치명타 확률 +10%',        stat: { crit: 0.10 }, tier: 1 },
-  { id: 'r_spd1',  name: '바람 방울',     desc: '공격 속도 +12%',          stat: { haste: 0.12 }, tier: 1 },
+  { id: 'r_spd1',  name: '바람 방울',     desc: '속도 +12%',          stat: { haste: 0.12 }, tier: 1 },
   { id: 'r_ls1',   name: '흡혈 송곳니',   desc: '피해 흡혈 +8%',           stat: { lifesteal: 0.08 }, tier: 1 },
   { id: 'r_atk2',  name: '용의 심장석',   desc: '공격력 +25%',            stat: { atk: 0.25 }, tier: 2 },
   { id: 'r_hp2',   name: '세계수의 잎',   desc: '체력 +30%',              stat: { hp: 0.30 }, tier: 2 },
@@ -118,7 +118,7 @@ export const RELICS = [
   { id: 'r_red2',  name: '수호의 문장',   desc: '받는 피해 -12%',          stat: { dmgRed: 0.12 }, tier: 2 },
   { id: 'r_dodge2',name: '그림자 망토',   desc: '회피 +12%',              stat: { dodge: 0.12 }, tier: 2 },
   { id: 'r_all3',  name: '아스테리아의 조각', desc: '공격력·체력·방어력 +20%', stat: { atk: 0.2, hp: 0.2, def: 0.2 }, tier: 3 },
-  { id: 'r_spd3',  name: '시간의 모래시계', desc: '공격 속도 +25%, 치명타 +10%', stat: { haste: 0.25, crit: 0.1 }, tier: 3 },
+  { id: 'r_spd3',  name: '시간의 모래시계', desc: '속도 +25%, 치명타 +10%', stat: { haste: 0.25, crit: 0.1 }, tier: 3 },
 ];
 
 // 현상금 의뢰 템플릿

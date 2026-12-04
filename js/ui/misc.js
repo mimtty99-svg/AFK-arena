@@ -143,7 +143,7 @@ register('bag', {
       const grid = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px 4px', justifyItems: 'center' } });
       for (const it of items.slice(0, 200)) {
         const el = gearItem(it, { onClick: () => modal({ title: gearName(it), body: h('div.center', gearItem(it, { noName: true }), h('div.small', { style: { marginTop: '8px' } },
-          `주 능력치: ${GEAR_SLOTS[it.slot].main === 'atk' ? '공격력' : GEAR_SLOTS[it.slot].main === 'hp' ? '체력' : GEAR_SLOTS[it.slot].main === 'def' ? '방어력' : '공격 속도'}`, h('br'),
+          `주 능력치: ${GEAR_SLOTS[it.slot].main === 'atk' ? '공격력' : GEAR_SLOTS[it.slot].main === 'hp' ? '체력' : GEAR_SLOTS[it.slot].main === 'def' ? '방어력' : '속도'}`, h('br'),
           it.el ? `원소: ${ELEMENTS[it.el].name}` : '원소 없음', h('br'), it.owner ? `착용 중: ${HERO_MAP[it.owner].name}` : '미착용')), buttons: [{ text: '닫기' }] }) });
         if (it.owner) el.appendChild(h('div.tiny', { style: { color: '#9fd6ff' } }, HERO_MAP[it.owner].name));
         grid.appendChild(el);

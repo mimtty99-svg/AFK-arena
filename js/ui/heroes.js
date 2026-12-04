@@ -8,6 +8,7 @@ import { calcStats, powerOf, levelCost, tierCap, ascendCost, passiveReqTier, unl
 import { heroPower, effectiveLevel, playerUnitOpts, invalidateResonance, resonanceInfo } from '../core/content.js';
 import { fmt } from '../core/util.js';
 import { sfx } from './audio.js';
+import { activeSkill, tbText } from '../data/skills.js';
 
 let filt = { el: 'all', cls: 'all', sort: 'power' };
 
@@ -66,13 +67,16 @@ export function heroInfoModal(id) {
 
 function skillList(d, tier) {
   const box = h('div');
+  const sk = activeSkill(d);
   box.appendChild(h('div.skill', h('div.sk-ic', { style: { '--sc': ELEMENTS[d.element].color } }, '✦'),
-    h('div', h('div.sk-name', d.ult.name, h('span.sk-type', '궁극기')), h('div.sk-desc', d.ult.desc))));
+    h('div', h('div.sk-name', d.ult.name, h('span.sk-type', '궁극기 · 에너지 100')), h('div.sk-desc', tbText(d.ult.desc)))));
+  box.appendChild(h('div.skill', h('div.sk-ic', { style: { '--sc': '#4f8dff' } }, '✧'),
+    h('div', h('div.sk-name', sk.name, h('span.sk-type', `스킬 · 재사용 ${sk.cd}턴`)), h('div.sk-desc', sk.desc))));
   d.passives.forEach((p, i) => {
     const req = passiveReqTier(d, i);
     const locked = tier < req;
     box.appendChild(h('div.skill' + (locked ? '.locked' : ''), h('div.sk-ic', { style: { '--sc': '#6b7bb8' } }, locked ? '🔒' : '◆'),
-      h('div', h('div.sk-name', p.name, h('span.sk-type', '패시브')), h('div.sk-desc', p.desc),
+      h('div', h('div.sk-name', p.name, h('span.sk-type', '패시브')), h('div.sk-desc', tbText(p.desc)),
         locked ? h('div.tiny', { style: { color: '#ff9aa6', marginTop: '2px' } }, req >= 99 ? '해금 불가' : `${TIERS[req].name} 승급 시 해금`) : null)));
   });
   return box;
@@ -157,7 +161,7 @@ export function openHeroDetail(id, list = null) {
       h('div.row.tiny', { style: { gap: '6px' } }, img('icons/gold', '', { style: 'width:18px' }), fmt(S.res.gold), img('icons/exp', '', { style: 'width:18px' }), fmt(S.res.exp), img('icons/essence', '', { style: 'width:18px' }), fmt(S.res.essence))));
     body.appendChild(h('div.stat-grid', { style: { margin: '8px 0' } },
       h('div', h('span.muted', '체력'), h('b', fmt(st.hp))), h('div', h('span.muted', '공격력'), h('b', fmt(st.atk))),
-      h('div', h('span.muted', '방어력'), h('b', fmt(st.def))), h('div', h('span.muted', '공격 주기'), h('b', (st.aspd / (1 + st.haste)).toFixed(2) + '초')),
+      h('div', h('span.muted', '방어력'), h('b', fmt(st.def))), h('div', h('span.muted', '속도'), h('b', Math.round(100 / Math.sqrt(st.aspd || 1.3) * (1 + (st.haste || 0))))),
       h('div', h('span.muted', '치명타'), h('b', Math.round(st.crit * 100) + '%')), h('div', h('span.muted', '회피'), h('b', Math.round(st.dodge * 100) + '%'))));
     if (resonated) {
       body.appendChild(h('div.subpanel.small', { style: { padding: '10px', lineHeight: 1.6 } }, '공명의 성배로 상위 5명 영웅의 레벨을 공유받고 있습니다. 공명 레벨 이상으로 성장하려면 상위 5명의 레벨을 올리세요.'));
@@ -240,7 +244,7 @@ export function openHeroDetail(id, list = null) {
         h('div.tiny.center', { style: { marginTop: '3px', color: it ? GEAR_QUALITY[it.q].color : 'var(--muted)' } }, it ? gearName(it) : GEAR_SLOTS[s].name)));
     }
     body.appendChild(slots);
-    body.appendChild(h('div.tiny.muted', { style: { margin: '8px 0', lineHeight: 1.6 } }, `무기: 공격력 · 투구: 체력 · 갑옷: 방어력 · 신발: 공격 속도\n장비 원소가 ${ELEMENTS[d.element].name}이면 효과 +25%`));
+    body.appendChild(h('div.tiny.muted', { style: { margin: '8px 0', lineHeight: 1.6 } }, `무기: 공격력 · 투구: 체력 · 갑옷: 방어력 · 신발: 속도\n장비 원소가 ${ELEMENTS[d.element].name}이면 효과 +25%`));
     body.lastChild.style.whiteSpace = 'pre-line';
     body.appendChild(h('div.row',
       h('button.btn.green.grow', { onClick: () => { const n = autoEquip(id); toast(n ? `장비 ${n}개 장착` : '더 좋은 장비가 없습니다.'); render(); } }, '자동 장착'),
